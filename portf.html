@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio | Dark Edition</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #050a18;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --accent-cyan: #00d2ff;
+            --accent-blue: #3a7bd5;
+            --text-main: #ffffff;
+            --text-dim: #b0b0b0;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #102a43 0%, #050a18 100%);
+        }
+
+        .blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent-blue);
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(100%, 50%); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 10, 24, 0.8);
+            backdrop-filter: blur(15px);
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        /* --- SECTION STYLING --- */
+        section {
+            padding: 100px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            background: linear-gradient(to right, #fff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            text-align: center;
+            align-items: center;
+        }
+
+        .profile-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-cyan);
+            padding: 10px;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+            transition: 0.5s;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .hero-h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .typing-text {
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+            font-weight: 400;
+            border-right: 3px solid;
+            width: fit-content;
+            margin: 0 auto;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(30, end), blink 0.75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--accent-cyan) } }
+
+        /* --- CARDS & GRID --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-cyan));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 25px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.5);
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5px;
+                overflow-x: auto;
+                justify-content: flex-start;
+            }
+            nav a { font-size: 0.75rem; margin: 0 8px; flex-shrink: 0; }
+            .hero-h1 { font-size: 2.5rem; }
+            section { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <div class="blob"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#aboutme">About Me</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#resume">Resume</a>
+    </nav>
+
+    <!-- Welcome Section -->
+    <section id="home">
+        <div class="profile-container" data-aos="zoom-in">
+            <!-- Replace with your image link -->
+            <img src="myphoto.jpeg" alt="Anjani" class="profile-img">
+        </div>
+        <h1 class="hero-h1" data-aos="fade-up">I'm <span style="color:var(--accent-cyan)">Anjani Kanth Kumari</span></h1>
+        <div class="typing-text">Bacholar of Computer Applications.</div>
+        <p style="margin-top:20px; color:var(--text-dim); max-width: 600px;" data-aos="fade-up" data-aos-delay="200">
+            Welcome to my digital space.I am currently persuing BCA and also doing internship in Aikshetra Tech Solutions Private Limited.
+        </p>
+        <div data-aos="fade-up" data-aos-delay="400">
+            <a href="https://www.linkedin.com/in/anjani-kanth-kumari-478a86296?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="btn">Linked In</a>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="aboutme">
+        <h2 data-aos="fade-right">About Me</h2>
+        <div class="glass-card" data-aos="fade-up" style="max-width: 900px; margin: 0 auto; text-align: left;">
+            <p>I am a passionate to work in a company and I am  currently working in Aikshetra Tech Solutions Private Limited,Tumakuru. My journey in tech started from one week ago as an intern. I am also managing College along with internship.</p>
+            <br>
+            <p>My goal is to help businesses grow by providing them with top-notch digital solutions that are not only functional but also visually stunning.</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 data-aos="fade-left">My Skills</h2>
+        <div class="grid">
+            <div class="glass-card" data-aos="flip-left">
+                <div class="icon-box"><i class="fab fa-html5"></i></div>
+                <h3>Frontend</h3>
+                <p>HTML5, CSS3, JS</p>
+            </div>
+            <div class="glass-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="icon-box"><i class="fas fa-server"></i></div>
+                <h3>Backend</h3>
+                <p> \Python, PHP, SQL</p>
+            </div>
+            <div class="glass-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="icon-box"><i class="fas fa-layer-group"></i></div>
+                <h3>Design</h3>
+                <p>Figma, UI/UX</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 data-aos="zoom-out">My Projects</h2>
+        <div class="grid">
+            <div class="glass-card" data-aos="fade-up">
+                <div style="height: 150px; background: #111; border-radius: 10px; margin-bottom: 15px;"></div>
+                <h3></h3>
+                <p>Currently No projects I have done .</p>
+                <a href="#" class="btn" style="padding: 10px 20px; font-size: 0.8rem;">View Project</a>
+            </div>
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+                <div style="height: 150px; background: #111; border-radius: 10px; margin-bottom: 15px;"></div>
+                <h3>Portfolio Website</h3>
+                <p>Currently working on it</p>
+                <a href="#" class="btn" style="padding: 10px 20px; font-size: 0.8rem;">View Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates">
+        <h2 data-aos="fade-up">Certificates</h2>
+        <div class="grid">
+            <div class="glass-card" data-aos="zoom-in">
+                <i class="fas fa-certificate icon-box"></i>
+		<a href="cpro.jpeg" class="btn" download><i class="fas fa-download"></i> Get PDF certificate</a>
+
+                <h3>C-Programming</h3>
+                <p>CODE VITA</p>
+            </div>
+            <div class="glass-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-certificate icon-box"></i>
+		<a href="AI.jpeg" class="btn" download><i class="fas fa-download"></i> Get PDF Resume</a>
+
+                <h3>Open AI Day</h3>
+                <p>Coding Club</p>
+            </div>
+<div class="glass-card" data-aos="zoom-in">
+                <i class="fas fa-certificate icon-box"></i>
+		<a href="AS.jpeg" class="btn" download><i class="fas fa-download"></i> Get PDF certificate</a>
+
+                <h3>Aptitude & Soft Skills</h3>
+                <p>GLISTEN EDUCATION</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume" style="text-align: center;">
+        <h2 data-aos="fade-down">Ready to work</h2>
+        <div class="glass-card" data-aos="zoom-in" style="max-width: 500px; margin: 0 auto;">
+            <i class="fas fa-file-pdf icon-box"></i>
+            <h3>Download Resume</h3>
+            <p>Check out my detailed career path and education.</p>
+            <a href="MyResume.jpeg" class="btn" download><i class="fas fa-download"></i> Get PDF Resume</a>
+        </div>
+    </section>
+
+    <footer style="padding: 50px; text-align: center; border-top: 1px solid var(--glass-border);">
+        <p style="color: var(--text-dim);">&copy; 2026 [Anjani Kanth Kumari]. Built with ❤️ and Code.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            duration: 1000,
+            once: false,
+            mirror: true
+        });
+
+        // Smooth Section Appearance on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = "rgba(5, 10, 24, 0.95)";
+                nav.style.padding = "10px 0";
+            } else {
+                nav.style.background = "rgba(5, 10, 24, 0.8)";
+                nav.style.padding = "20px 0";
+            }
+        });
+    </script>
+</body>
+</html>
